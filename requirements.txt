@@ -1,0 +1,8 @@
+openai
+pandas
+python-dotenv
+numpy
+pypdf
+openpyxl
+faiss-cpu
+ipykernel

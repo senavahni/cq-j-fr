@@ -1,0 +1,376 @@
+2026-09-28 08:50:43 | INFO     | test | Ini pesan test logging.
+2026-09-28 08:51:28 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-28 08:51:28 | ERROR    | services.chunking | PDF tidak ditemukan: data\non_existent.pdf
+2026-09-28 08:52:52 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-28 08:52:52 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_BLANKO IJAZAH.pdf ...
+2026-09-28 08:52:53 | INFO     | services.chunking |    2 halaman berhasil dibaca.
+2026-09-28 08:52:53 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-28 08:52:53 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_BLANKO TRANSKRIP.pdf ...
+2026-09-28 08:52:53 | INFO     | services.chunking |    2 halaman berhasil dibaca.
+2026-09-28 08:52:53 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-28 08:52:53 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_BLANKO_CERTIFICATES.pdf ...
+2026-09-28 08:52:53 | ERROR    | services.chunking | PDF tidak ditemukan: data\PRODUCT_SEC_BLANKO_CERTIFICATES.pdf
+2026-09-28 08:53:13 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-28 08:53:13 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_BLANKO IJAZAH.pdf ...
+2026-09-28 08:53:13 | INFO     | services.chunking |    2 halaman berhasil dibaca.
+2026-09-28 08:53:13 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-28 08:53:13 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_BLANKO TRANSKRIP.pdf ...
+2026-09-28 08:53:13 | INFO     | services.chunking |    2 halaman berhasil dibaca.
+2026-09-28 08:53:13 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-28 08:53:13 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_SEC_CERTIFICATES.pdf ...
+2026-09-28 08:53:14 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-09-28 08:53:14 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-28 08:53:14 | INFO     | services.chunking |    84 chunks dibuat.
+2026-09-28 08:53:14 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-09-28 08:53:19 | INFO     | services.chunking |    Embedding shape: (84, 1536)
+2026-09-28 08:53:19 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-09-28 08:53:19 | INFO     | services.chunking |    84 vectors tersimpan.
+2026-09-28 08:53:19 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-09-28 09:43:54 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-28 09:43:54 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 84
+2026-09-28 09:43:54 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 84
+2026-09-28 09:43:54 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'Blanko Ijazah' (3 pertanyaan/kategori).
+2026-09-28 09:44:00 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'Blanko Ijazah'. Total pertanyaan: 24
+2026-09-28 09:44:21 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-09-28 09:44:21 | INFO     | services.agent | Membuat 5 pertanyaan batch (kategori: Direct Fact, produk: Blanko Ijazah)
+2026-09-28 09:44:27 | INFO     | services.agent | Batch selesai: 5/5 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-09-29 10:10:02 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-09-29 10:10:02 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-29 10:10:02 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 84
+2026-09-29 10:10:02 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 84
+2026-09-29 10:10:02 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'CERTIFICATES' (30 pertanyaan/kategori).
+2026-09-29 10:10:06 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: CERTIFICATES)
+2026-09-29 10:10:19 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-09-29 10:10:19 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: CERTIFICATES)
+2026-09-29 10:10:29 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-09-29 10:10:30 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: CERTIFICATES)
+2026-09-29 10:10:36 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-09-29 10:10:37 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: CERTIFICATES)
+2026-09-29 10:10:45 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-09-29 10:10:47 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: CERTIFICATES)
+2026-09-29 10:10:57 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-09-29 10:10:57 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: CERTIFICATES)
+2026-09-29 10:11:03 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-09-29 10:11:03 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: CERTIFICATES)
+2026-09-29 10:11:13 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-09-29 10:11:14 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Pricing, produk: CERTIFICATES)
+2026-09-29 10:11:21 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Pricing).
+2026-09-29 10:11:21 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'CERTIFICATES'. Total pertanyaan: 240
+2026-09-29 10:11:21 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'BLANKO TRANSKRIP' (30 pertanyaan/kategori).
+2026-09-29 10:11:21 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: BLANKO TRANSKRIP)
+2026-09-29 10:11:29 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-09-29 10:11:29 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: BLANKO TRANSKRIP)
+2026-09-29 10:11:37 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-09-29 10:11:37 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: BLANKO TRANSKRIP)
+2026-09-29 10:11:46 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-09-29 10:11:46 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: BLANKO TRANSKRIP)
+2026-09-29 10:11:56 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-09-29 10:11:56 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: BLANKO TRANSKRIP)
+2026-09-29 10:12:05 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-09-29 10:12:05 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: BLANKO TRANSKRIP)
+2026-09-29 10:12:13 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-09-29 10:12:13 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: BLANKO TRANSKRIP)
+2026-09-29 10:12:26 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-09-29 10:12:27 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Pricing, produk: BLANKO TRANSKRIP)
+2026-09-29 10:12:36 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Pricing).
+2026-09-29 10:12:36 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'BLANKO TRANSKRIP'. Total pertanyaan: 240
+2026-09-29 10:12:36 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'BLANKO IJAZAH' (30 pertanyaan/kategori).
+2026-09-29 10:12:37 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: BLANKO IJAZAH)
+2026-09-29 10:12:47 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-09-29 10:12:47 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: BLANKO IJAZAH)
+2026-09-29 10:13:00 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-09-29 10:13:00 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: BLANKO IJAZAH)
+2026-09-29 10:13:07 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-09-29 10:13:07 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: BLANKO IJAZAH)
+2026-09-29 10:13:15 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-09-29 10:13:15 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: BLANKO IJAZAH)
+2026-09-29 10:13:24 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-09-29 10:13:24 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: BLANKO IJAZAH)
+2026-09-29 10:13:32 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-09-29 10:13:33 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: BLANKO IJAZAH)
+2026-09-29 10:13:44 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-09-29 10:13:44 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Pricing, produk: BLANKO IJAZAH)
+2026-09-29 10:13:56 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Pricing).
+2026-09-29 10:13:56 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'BLANKO IJAZAH'. Total pertanyaan: 240
+2026-09-29 10:25:05 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-29 10:25:06 | INFO     | services.chunking | 1. Membaca PDF: data/direktori-industri-manufaktur-2025.pdf ...
+2026-09-29 10:26:33 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-29 10:26:33 | INFO     | services.chunking | 1. Membaca PDF: data/direktori-industri-manufaktur-2025.pdf ...
+2026-09-29 10:27:16 | INFO     | services.chunking |    1392 halaman berhasil dibaca.
+2026-09-29 10:27:16 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-29 10:27:16 | INFO     | services.chunking |    38689 chunks dibuat.
+2026-09-29 10:27:16 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-09-29 10:34:36 | INFO     | services.chunking | Membuat embedding batch 1/2 (2 teks).
+2026-09-29 10:34:36 | INFO     | services.chunking | Membuat embedding batch 2/2 (2 teks).
+2026-09-29 10:37:01 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-09-29 10:37:01 | INFO     | services.chunking | 1. Membaca PDF: data/direktori-industri-manufaktur-2025.pdf ...
+2026-09-29 10:37:44 | INFO     | services.chunking |    1392 halaman berhasil dibaca.
+2026-09-29 10:37:44 | INFO     | services.chunking | 2. Membuat chunks...
+2026-09-29 10:37:45 | INFO     | services.chunking |    38689 chunks dibuat.
+2026-09-29 10:37:45 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-09-29 10:37:45 | INFO     | services.chunking | Membuat embedding batch 1/31 (1289 teks).
+2026-09-29 10:37:49 | INFO     | services.chunking | Membuat embedding batch 2/31 (1276 teks).
+2026-09-29 10:37:52 | INFO     | services.chunking | Membuat embedding batch 3/31 (1281 teks).
+2026-09-29 10:37:55 | INFO     | services.chunking | Membuat embedding batch 4/31 (1280 teks).
+2026-09-29 10:37:59 | INFO     | services.chunking | Membuat embedding batch 5/31 (1279 teks).
+2026-09-29 10:38:02 | INFO     | services.chunking | Membuat embedding batch 6/31 (1275 teks).
+2026-09-29 10:38:05 | INFO     | services.chunking | Membuat embedding batch 7/31 (1282 teks).
+2026-09-29 10:38:08 | INFO     | services.chunking | Membuat embedding batch 8/31 (1277 teks).
+2026-09-29 10:38:11 | INFO     | services.chunking | Membuat embedding batch 9/31 (1279 teks).
+2026-09-29 10:38:14 | INFO     | services.chunking | Membuat embedding batch 10/31 (1281 teks).
+2026-09-29 10:38:17 | INFO     | services.chunking | Membuat embedding batch 11/31 (1283 teks).
+2026-09-29 10:38:21 | INFO     | services.chunking | Membuat embedding batch 12/31 (1281 teks).
+2026-09-29 10:38:23 | INFO     | services.chunking | Membuat embedding batch 13/31 (1280 teks).
+2026-09-29 10:38:26 | INFO     | services.chunking | Membuat embedding batch 14/31 (1283 teks).
+2026-09-29 10:38:29 | INFO     | services.chunking | Membuat embedding batch 15/31 (1280 teks).
+2026-09-29 10:38:32 | INFO     | services.chunking | Membuat embedding batch 16/31 (1278 teks).
+2026-09-29 10:38:35 | INFO     | services.chunking | Membuat embedding batch 17/31 (1283 teks).
+2026-09-29 10:38:38 | INFO     | services.chunking | Membuat embedding batch 18/31 (1277 teks).
+2026-09-29 10:38:40 | INFO     | services.chunking | Membuat embedding batch 19/31 (1280 teks).
+2026-09-29 10:38:45 | INFO     | services.chunking | Membuat embedding batch 20/31 (1281 teks).
+2026-09-29 10:38:49 | INFO     | services.chunking | Membuat embedding batch 21/31 (1281 teks).
+2026-09-29 10:38:52 | INFO     | services.chunking | Membuat embedding batch 22/31 (1282 teks).
+2026-09-29 10:38:55 | INFO     | services.chunking | Membuat embedding batch 23/31 (1280 teks).
+2026-09-29 10:38:58 | INFO     | services.chunking | Membuat embedding batch 24/31 (1281 teks).
+2026-09-29 10:39:01 | INFO     | services.chunking | Membuat embedding batch 25/31 (1283 teks).
+2026-09-29 10:39:05 | INFO     | services.chunking | Membuat embedding batch 26/31 (1280 teks).
+2026-09-29 10:39:08 | INFO     | services.chunking | Membuat embedding batch 27/31 (1282 teks).
+2026-09-29 10:39:11 | INFO     | services.chunking | Membuat embedding batch 28/31 (1280 teks).
+2026-09-29 10:39:14 | INFO     | services.chunking | Membuat embedding batch 29/31 (1278 teks).
+2026-09-29 10:39:17 | INFO     | services.chunking | Membuat embedding batch 30/31 (1280 teks).
+2026-09-29 10:39:20 | INFO     | services.chunking | Membuat embedding batch 31/31 (277 teks).
+2026-09-29 10:39:24 | INFO     | services.chunking |    Embedding shape: (38689, 1536)
+2026-09-29 10:39:24 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-09-29 10:39:24 | INFO     | services.chunking |    38689 vectors tersimpan.
+2026-09-29 10:39:26 | INFO     | services.chunking | Vector DB disimpan di: vector_db_general_4_marketing
+2026-11-11 14:44:46 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:44:46 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_BRAND_PROTECTION_VOUCHER.pdf ...
+2026-11-11 14:44:46 | ERROR    | services.chunking | PDF tidak ditemukan: data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf
+2026-11-11 14:45:26 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:45:26 | INFO     | services.chunking | 1. Membaca PDF: data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf ...
+2026-11-11 14:45:26 | ERROR    | services.chunking | PDF tidak ditemukan: data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf
+2026-11-11 14:46:24 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:46:24 | INFO     | services.chunking | 1. Membaca PDF: /data/PRODUCT_BRAND_PROTECTION_VOUCHER.pdf ...
+2026-11-11 14:46:24 | ERROR    | services.chunking | PDF tidak ditemukan: \data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf
+2026-11-11 14:46:54 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:46:54 | INFO     | services.chunking | 1. Membaca PDF: data/PRODUCT_BRAND_PROTECTION_VOUCHER.pdf ...
+2026-11-11 14:46:54 | ERROR    | services.chunking | PDF tidak ditemukan: data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf
+2026-11-11 14:49:16 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:49:16 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf ...
+2026-11-11 14:49:16 | ERROR    | services.chunking | PDF tidak ditemukan: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER.pdf
+2026-11-11 14:50:04 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:50:04 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER 22102026.pdf ...
+2026-11-11 14:50:04 | ERROR    | services.chunking | PDF tidak ditemukan: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER 22102026.pdf
+2026-11-11 14:50:17 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 14:50:17 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER GAME 22102026.pdf ...
+2026-11-11 14:50:17 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-11 14:50:17 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-11 14:50:17 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER SECURITY 22102026.pdf ...
+2026-11-11 14:50:17 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-11 14:50:17 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-11 14:50:17 | INFO     | services.chunking |    5 chunks dibuat.
+2026-11-11 14:50:18 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-11 14:50:18 | INFO     | services.chunking | Membuat embedding batch 1/1 (5 teks).
+2026-11-11 14:50:21 | INFO     | services.chunking |    Embedding shape: (5, 1536)
+2026-11-11 14:50:21 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-11 14:50:21 | INFO     | services.chunking |    5 vectors tersimpan.
+2026-11-11 14:50:21 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-11 15:04:52 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 15:04:52 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER SECURITY 22102026.pdf ...
+2026-11-11 15:04:52 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-11 15:04:52 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-11 15:04:52 | INFO     | services.chunking |    3 chunks dibuat.
+2026-11-11 15:04:52 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-11 15:04:52 | INFO     | services.chunking | Membuat embedding batch 1/1 (3 teks).
+2026-11-11 15:04:55 | INFO     | services.chunking |    Embedding shape: (3, 1536)
+2026-11-11 15:04:55 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-11 15:04:55 | INFO     | services.chunking |    3 vectors tersimpan.
+2026-11-11 15:04:55 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-11 15:06:35 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-11 15:06:35 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-11 15:06:35 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 3
+2026-11-11 15:06:35 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 3
+2026-11-11 15:06:35 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'VOUCHER SECURITY' (30 pertanyaan/kategori).
+2026-11-11 15:06:36 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: VOUCHER SECURITY)
+2026-11-11 15:06:45 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-11 15:06:45 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: VOUCHER SECURITY)
+2026-11-11 15:06:56 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-11 15:06:56 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: VOUCHER SECURITY)
+2026-11-11 15:07:04 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-11 15:07:04 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: VOUCHER SECURITY)
+2026-11-11 15:07:12 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-11 15:07:12 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: VOUCHER SECURITY)
+2026-11-11 15:07:19 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-11 15:07:19 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: VOUCHER SECURITY)
+2026-11-11 15:07:27 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-11 15:07:27 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: VOUCHER SECURITY)
+2026-11-11 15:07:36 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-11 15:07:37 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Pricing, produk: VOUCHER SECURITY)
+2026-11-11 15:07:46 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Pricing).
+2026-11-11 15:07:46 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'VOUCHER SECURITY'. Total pertanyaan: 240
+2026-11-12 09:54:47 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 09:54:47 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_CERTIFICATES 12112026.pdf ...
+2026-11-12 09:54:47 | ERROR    | services.chunking | PDF tidak ditemukan: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_CERTIFICATES 12112026.pdf
+2026-11-12 09:55:11 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 09:55:11 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_IDENTITY_CERTIFICATES 12112026.pdf ...
+2026-11-12 09:55:11 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-12 09:55:11 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-12 09:55:11 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_IDENTITY_BLANKO TRANSKRIP 12112026.pdf ...
+2026-11-12 09:55:11 | INFO     | services.chunking |    2 halaman berhasil dibaca.
+2026-11-12 09:55:11 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-12 09:55:11 | INFO     | services.chunking |    11 chunks dibuat.
+2026-11-12 09:55:11 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-12 09:55:11 | INFO     | services.chunking | Membuat embedding batch 1/1 (11 teks).
+2026-11-12 09:55:15 | INFO     | services.chunking |    Embedding shape: (11, 1536)
+2026-11-12 09:55:15 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-12 09:55:15 | INFO     | services.chunking |    11 vectors tersimpan.
+2026-11-12 09:55:15 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-12 10:35:46 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-12 10:35:46 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 10:35:46 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 11
+2026-11-12 10:35:46 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 11
+2026-11-12 10:37:01 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-12 10:37:01 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 10:37:01 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 11
+2026-11-12 10:37:01 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 11
+2026-11-12 10:37:01 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'CERTIFICATES' (30 pertanyaan/kategori).
+2026-11-12 10:37:03 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: CERTIFICATES)
+2026-11-12 10:37:16 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-12 10:37:16 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'CERTIFICATES'. Total pertanyaan: 30
+2026-11-12 10:37:16 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'BLANKO TRANSKRIP' (30 pertanyaan/kategori).
+2026-11-12 10:37:16 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: BLANKO TRANSKRIP)
+2026-11-12 10:37:25 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-12 10:37:25 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'BLANKO TRANSKRIP'. Total pertanyaan: 30
+2026-11-12 11:33:17 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 11:33:17 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_VOUCHER CARD & VOUCHER GAME.pdf ...
+2026-11-12 11:33:17 | INFO     | services.chunking |    4 halaman berhasil dibaca.
+2026-11-12 11:33:17 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-12 11:33:17 | INFO     | services.chunking |    11 chunks dibuat.
+2026-11-12 11:33:17 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-12 11:33:17 | INFO     | services.chunking | Membuat embedding batch 1/1 (11 teks).
+2026-11-12 11:33:20 | INFO     | services.chunking |    Embedding shape: (11, 1536)
+2026-11-12 11:33:20 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-12 11:33:20 | INFO     | services.chunking |    11 vectors tersimpan.
+2026-11-12 11:33:20 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-12 11:34:47 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-12 11:34:47 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-12 11:34:47 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 11
+2026-11-12 11:34:47 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 11
+2026-11-12 11:34:47 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'Voucher Card & Voucher Game' (30 pertanyaan/kategori).
+2026-11-12 11:34:48 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: Voucher Card & Voucher Game)
+2026-11-12 11:34:54 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-12 11:34:55 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:04 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-12 11:35:04 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:12 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-12 11:35:12 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:20 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-12 11:35:20 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:31 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-12 11:35:31 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:38 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-12 11:35:39 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: Voucher Card & Voucher Game)
+2026-11-12 11:35:51 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-12 11:35:51 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Pricing, produk: Voucher Card & Voucher Game)
+2026-11-12 11:36:00 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Pricing).
+2026-11-12 11:36:00 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'Voucher Card & Voucher Game'. Total pertanyaan: 240
+2026-11-13 08:53:27 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-13 08:53:27 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_SECURITY SEAL 22102026.pdf ...
+2026-11-13 08:53:27 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-13 08:53:27 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-13 08:53:27 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_BRAND_PROTECTION_LABEL SECURITY 22102026.pdf ...
+2026-11-13 08:53:27 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-13 08:53:27 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-13 08:53:27 | INFO     | services.chunking |    6 chunks dibuat.
+2026-11-13 08:53:27 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-13 08:53:27 | INFO     | services.chunking | Membuat embedding batch 1/1 (6 teks).
+2026-11-13 08:53:31 | INFO     | services.chunking |    Embedding shape: (6, 1536)
+2026-11-13 08:53:31 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-13 08:53:31 | INFO     | services.chunking |    6 vectors tersimpan.
+2026-11-13 08:53:31 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-13 08:58:25 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-13 08:58:25 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-13 08:58:25 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 6
+2026-11-13 08:58:25 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 6
+2026-11-13 08:58:25 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'Security Seal' (30 pertanyaan/kategori).
+2026-11-13 08:58:27 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: Security Seal)
+2026-11-13 08:58:40 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-13 08:58:41 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: Security Seal)
+2026-11-13 08:58:48 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-13 08:58:49 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: Security Seal)
+2026-11-13 08:58:56 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-13 08:58:56 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: Security Seal)
+2026-11-13 08:59:08 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-13 08:59:09 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: Security Seal)
+2026-11-13 08:59:17 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-13 08:59:18 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: Security Seal)
+2026-11-13 08:59:26 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-13 08:59:27 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: Security Seal)
+2026-11-13 08:59:39 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-13 08:59:39 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'Security Seal'. Total pertanyaan: 210
+2026-11-13 08:59:39 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'Label Security' (30 pertanyaan/kategori).
+2026-11-13 08:59:40 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: Label Security)
+2026-11-13 08:59:49 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-13 08:59:50 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: Label Security)
+2026-11-13 08:59:57 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-13 08:59:58 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: Label Security)
+2026-11-13 09:00:07 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-13 09:00:07 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: Label Security)
+2026-11-13 09:00:17 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-13 09:00:17 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: Label Security)
+2026-11-13 09:00:26 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-13 09:00:26 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: Label Security)
+2026-11-13 09:00:33 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-13 09:00:34 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: Label Security)
+2026-11-13 09:00:43 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-13 09:00:43 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'Label Security'. Total pertanyaan: 210
+2026-11-13 13:21:26 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-13 13:21:26 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_KIOSK_SECURE_DEVICES_ADM ALPHA 22102026.pdf ...
+2026-11-13 13:21:26 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-13 13:21:26 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-13 13:21:26 | INFO     | services.chunking | 1. Membaca PDF: D:\Data.Fahrul\Documents\API open AI\data\PRODUCT_KIOSK_SECURE_DEVICES_ADM GEN 3 22102026.pdf ...
+2026-11-13 13:21:26 | INFO     | services.chunking |    1 halaman berhasil dibaca.
+2026-11-13 13:21:26 | INFO     | services.chunking | 2. Membuat chunks...
+2026-11-13 13:21:26 | INFO     | services.chunking |    7 chunks dibuat.
+2026-11-13 13:21:26 | INFO     | services.chunking | 3. Membuat embeddings...
+2026-11-13 13:21:26 | INFO     | services.chunking | Membuat embedding batch 1/1 (7 teks).
+2026-11-13 13:21:29 | INFO     | services.chunking |    Embedding shape: (7, 1536)
+2026-11-13 13:21:29 | INFO     | services.chunking | 4. Membuat FAISS index...
+2026-11-13 13:21:29 | INFO     | services.chunking |    7 vectors tersimpan.
+2026-11-13 13:21:29 | INFO     | services.chunking | Vector DB disimpan di: vector_db
+2026-11-13 13:22:19 | INFO     | services.agent | AgentOpenAI berhasil diinisialisasi.
+2026-11-13 13:22:19 | INFO     | services.chunking | PDFVectorDB diinisialisasi (model=text-embedding-3-small, dimension=1536).
+2026-11-13 13:22:19 | INFO     | services.chunking | Vector DB berhasil dimuat. Total vector: 7
+2026-11-13 13:22:19 | INFO     | services.question_bank_generator | QuestionBankGenerator siap. Total dokumen di vector DB: 7
+2026-11-13 13:22:19 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'ADM Alpha' (30 pertanyaan/kategori).
+2026-11-13 13:22:19 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: ADM Alpha)
+2026-11-13 13:22:31 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-13 13:22:31 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: ADM Alpha)
+2026-11-13 13:22:38 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-13 13:22:38 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: ADM Alpha)
+2026-11-13 13:22:47 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-13 13:22:48 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: ADM Alpha)
+2026-11-13 13:23:00 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-13 13:23:00 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: ADM Alpha)
+2026-11-13 13:23:12 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-13 13:23:12 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: ADM Alpha)
+2026-11-13 13:23:20 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-13 13:23:20 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: ADM Alpha)
+2026-11-13 13:23:32 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-13 13:23:32 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'ADM Alpha'. Total pertanyaan: 210
+2026-11-13 13:23:32 | INFO     | services.question_bank_generator | Mulai generate question bank untuk produk 'ADM Gen 3' (30 pertanyaan/kategori).
+2026-11-13 13:23:33 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Multi Field, produk: ADM Gen 3)
+2026-11-13 13:23:41 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Multi Field).
+2026-11-13 13:23:41 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Direct Fact, produk: ADM Gen 3)
+2026-11-13 13:23:47 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Direct Fact).
+2026-11-13 13:23:47 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Missing Data, produk: ADM Gen 3)
+2026-11-13 13:23:55 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Missing Data).
+2026-11-13 13:23:55 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Comparison, produk: ADM Gen 3)
+2026-11-13 13:24:05 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Comparison).
+2026-11-13 13:24:05 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: False Premise, produk: ADM Gen 3)
+2026-11-13 13:24:13 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: False Premise).
+2026-11-13 13:24:13 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Ambiguous, produk: ADM Gen 3)
+2026-11-13 13:24:21 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Ambiguous).
+2026-11-13 13:24:22 | INFO     | services.agent | Membuat 30 pertanyaan batch (kategori: Recommendation, produk: ADM Gen 3)
+2026-11-13 13:24:36 | INFO     | services.agent | Batch selesai: 30/30 pertanyaan berhasil di-parse (kategori: Recommendation).
+2026-11-13 13:24:36 | INFO     | services.question_bank_generator | Selesai generate question bank untuk produk 'ADM Gen 3'. Total pertanyaan: 210
