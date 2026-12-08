@@ -1,15 +1,37 @@
-*.pdf
+# Local configuration and credentials
 .env
-*.xlsx
-arsip/*
-arsip/
+.env.*
+!.env.example
+/.vscode/
+/.claude/
+/.codex/
+/.ocdex/
+CLAUDE.md
+AGENT.md
+AGENTS.md
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+/main.ipynb
+
+# Local product documents, generated exports, and indexes
+/data/
+/arsip/*
+!/arsip/.gitignore
+/output/
+/logs/
+/vector_db/
+/vector_db_*/
+*.pdf
 *.pkl
 *.faiss
-vector_db_general_4_marketing/
-.log
-.ipynb_checkpoints/
-.vscode/
-main.ipynb
-__pycache__/*
-__pycache__/
-*.pyc
+*.xlsx
+*.log
+
+# Local Graphify output
+/graphify-out/

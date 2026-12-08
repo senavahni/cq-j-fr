@@ -1,0 +1,15 @@
+*.pdf
+.env
+*.xlsx
+arsip/*
+arsip/
+*.pkl
+*.faiss
+vector_db_general_4_marketing/
+.log
+.ipynb_checkpoints/
+.vscode/
+main.ipynb
+__pycache__/*
+__pycache__/
+*.pyc

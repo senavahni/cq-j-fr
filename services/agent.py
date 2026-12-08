@@ -9,24 +9,36 @@ load_dotenv()
 
 logger = get_logger(__name__)
 
+# OVMS chat lokal (dinyalakan dari project jessi_eval, port 8390).
+OVMS_BASE_URL = os.getenv("OVMS_BASE_URL", "http://127.0.0.1:8390/v3")
+CHAT_MODEL = os.getenv("OVMS_CHAT_MODEL", "qwen25-7b")
+
 
 class AgentOpenAI:
-    def __init__(self):
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            logger.error("OPENAI_API_KEY tidak ditemukan di environment atau file .env.")
-            raise ValueError(
-                "OPENAI_API_KEY tidak ditemukan. Pastikan sudah diset di environment atau file .env."
+    def __init__(self, *, base_url=OVMS_BASE_URL, model=CHAT_MODEL):
+        # OVMS tidak memeriksa API key, tapi client OpenAI wajib diisi.
+        self.client = OpenAI(base_url=base_url, api_key="ovms")
+        self.model = model
+        logger.info("AgentOpenAI diinisialisasi (OVMS=%s, model=%s).", base_url, model)
+
+    def _chat(self, instructions: str, text: str) -> str:
+        """OVMS belum mendukung Responses API, jadi pakai Chat Completions."""
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": instructions},
+                    {"role": "user", "content": text},
+                ],
             )
-        self.client = OpenAI(api_key=api_key)
-        logger.info("AgentOpenAI berhasil diinisialisasi.")
+        except Exception as e:
+            logger.exception("Gagal memanggil OVMS.")
+            raise RuntimeError(f"Gagal memanggil OVMS: {e}") from e
+        return response.choices[0].message.content or ""
 
     def categorize_question(self, text: str) -> str:
         logger.info("Mengklasifikasikan pertanyaan: %s", text)
-        try:
-            response = self.client.responses.create(
-                # model="gpt-5.6-luna",
-                model="gpt-5-nano",
+        output = self._chat(
                 instructions="""
             Kamu adalah AI Categorized Question Agent.
             Tujuanmu adalah melakukan klasifikasi pertanyaan ke 8 jenis. 
@@ -46,24 +58,19 @@ class AgentOpenAI:
             7. Recommendation:	Menguji kemampuan mencocokkan kebutuhan dengan produk berdasarkan evidence
             8. Pricing: Menguji kemampuan AI untuk membuat quotation dengan price yang benar, dan atau memberikan estimasi harga dari yang ditanyakan
 
-            Jangan mengarang informasi yang tidak terdapat
-            dalam input.
+            Setiap pertanyaan harus menyertakan nama produknya dan relevan dengan product knowledge yang tersedia.
+            Jangan mengarang informasi yang tidak terdapat dalam input.
+            Pastikan pertanyaan yang dibuat sesuai dengan kategori yang diberikan.
             """,
-                input=text
+                text=text
             )
-        except Exception as e:
-            logger.exception("Gagal memanggil OpenAI API.")
-            raise RuntimeError(f"Gagal memanggil OpenAI API: {e}") from e
 
-        logger.info("Hasil klasifikasi: %s", response.output_text)
-        return response.output_text
+        logger.info("Hasil klasifikasi: %s", output)
+        return output
     
     def create_question(self, category: str, product: str, context: str = "") -> str:
         logger.info("Membuat pertanyaan baru dengan kategori: %s (produk: %s)", category, product)
-        try:
-            response = self.client.responses.create(
-                # model="gpt-5.6-luna",
-                model="gpt-5-nano",
+        output = self._chat(
                 instructions=f"""
             Kamu adalah AI Create Question.
             Tujuanmu adalah membuat pertanyaan baru berdasarkan kategori yang diberikan yang berfungsi untuk menguji kecerdasaan llm yang kubuat.
@@ -85,19 +92,18 @@ class AgentOpenAI:
             8. Pricing: Menguji kemampuan AI untuk membuat quotation dengan price yang benar, dan atau memberikan estimasi harga dari yang ditanyakan
 
 
-            Jangan mengarang informasi yang tidak terdapat dalam Product Knowledge.
+            Setiap pertanyaan harus menyertakan nama produknya dan relevan dengan product knowledge yang tersedia.
+            Jangan mengarang informasi yang tidak terdapat dalam input.
+            Pastikan pertanyaan yang dibuat sesuai dengan kategori yang diberikan.
             """,
-                input=(
+                text=(
                     f"Kategori: {category}\n"
                     f"Produk: {product}\n"
                     f"Product Knowledge:\n{context}"
                 )
             )
-        except Exception as e:
-            logger.exception("Gagal memanggil OpenAI API.")
-            raise RuntimeError(f"Gagal memanggil OpenAI API: {e}") from e
 
-        question = response.output_text.strip()
+        question = output.strip()
         logger.info("Pertanyaan baru dibuat: %s", question)
         return question
 
@@ -116,9 +122,7 @@ class AgentOpenAI:
             "Membuat %d pertanyaan batch (kategori: %s, produk: %s)",
             count, category, product
         )
-        try:
-            response = self.client.responses.create(
-                model="gpt-5.6-luna",
+        output = self._chat(
                 instructions=f"""
             Kamu adalah AI Create Question.
             Tujuanmu adalah membuat {count} pertanyaan unik (tidak boleh ada yang duplikat atau mirip)
@@ -146,19 +150,19 @@ class AgentOpenAI:
             7. Recommendation:	Menguji kemampuan mencocokkan kebutuhan dengan produk berdasarkan evidence
             8. Pricing: Menguji kemampuan AI untuk membuat quotation dengan price yang benar, dan atau memberikan estimasi harga dari yang ditanyakan
 
+            Setiap pertanyaan harus menyertakan nama produknya dan relevan dengan product knowledge yang tersedia.
+            Jangan mengarang informasi yang tidak terdapat dalam input.
+            Pastikan pertanyaan yang dibuat sesuai dengan kategori yang diberikan.
             """,
-                input=(
+                text=(
                     f"Kategori: {category}\n"
                     f"Produk: {product}\n"
                     f"Jumlah pertanyaan yang diminta: {count}\n"
                     f"Product Knowledge:\n{context}"
                 )
             )
-        except Exception as e:
-            logger.exception("Gagal memanggil OpenAI API.")
-            raise RuntimeError(f"Gagal memanggil OpenAI API: {e}") from e
 
-        questions = self._parse_numbered_list(response.output_text)
+        questions = self._parse_numbered_list(output)
         logger.info(
             "Batch selesai: %d/%d pertanyaan berhasil di-parse (kategori: %s).",
             len(questions), count, category

@@ -6,3 +6,6 @@ pypdf
 openpyxl
 faiss-cpu
 ipykernel
+ipywidgets
+requests
+tzdata

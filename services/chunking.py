@@ -14,24 +14,20 @@ load_dotenv()
 
 logger = get_logger(__name__)
 
+# OVMS embedding lokal (dinyalakan dari project jessi_eval, proses terpisah di port 8389).
+OVMS_EMBEDDING_URL = os.getenv("OVMS_EMBEDDING_URL", "http://127.0.0.1:8389/v3")
+
 
 class PDFVectorDB:
 
     def __init__(
         self,
-        api_key=None,
-        embedding_model="text-embedding-3-small",
-        dimension=1536
+        base_url=OVMS_EMBEDDING_URL,
+        embedding_model="qwen3-embedding",
+        dimension=1024
     ):
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
-
-        if not self.api_key:
-            logger.error("OPENAI_API_KEY tidak ditemukan.")
-            raise ValueError(
-                "OPENAI_API_KEY tidak ditemukan."
-            )
-
-        self.client = OpenAI(api_key=self.api_key)
+        # OVMS tidak memeriksa API key, tapi client OpenAI wajib diisi.
+        self.client = OpenAI(base_url=base_url, api_key="ovms")
 
         self.embedding_model = embedding_model
         self.dimension = dimension
@@ -41,7 +37,8 @@ class PDFVectorDB:
         self.documents = []
 
         logger.info(
-            "PDFVectorDB diinisialisasi (model=%s, dimension=%s).",
+            "PDFVectorDB diinisialisasi (OVMS=%s, model=%s, dimension=%s).",
+            base_url,
             embedding_model,
             dimension,
         )
@@ -130,6 +127,7 @@ class PDFVectorDB:
         self,
         chunks,
         max_tokens_per_batch=250_000,
+        max_texts_per_batch=32,
     ):
         """
         Mengubah chunk menjadi embedding dalam batch yang dibatasi ukurannya.
@@ -164,7 +162,7 @@ class PDFVectorDB:
 
             if current_batch and (
                 current_size + text_size > max_tokens_per_batch
-                or len(current_batch) >= 2048
+                or len(current_batch) >= max_texts_per_batch
             ):
                 batches.append(current_batch)
                 current_batch = []
